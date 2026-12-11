@@ -12,9 +12,10 @@ GameObject:
   - component: {fileID: 9041461788284636480}
   - component: {fileID: 4440032974643130803}
   - component: {fileID: 490562599489599576}
+  - component: {fileID: -315524667659453029}
   m_Layer: 0
   m_Name: Log Jump
-  m_TagString: Untagged
+  m_TagString: Obstacle
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -112,3 +113,16 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 0.55499756, y: 0.69095916, z: 2.3428588}
   m_Center: {x: 0.024699047, y: 0.0032598376, z: 0.20232236}
+--- !u!114 &-315524667659453029
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4671403062719658578}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b1d6396e13c5797448acfacc0a5b1f3b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MoveGround
+  speed: 30
