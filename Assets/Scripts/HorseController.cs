@@ -4,9 +4,9 @@ public class HorseController : PlayerController
 {
     void Awake()
     {
-        Speed = 30f;
-        gravityModifier = 3f;
-        jumpForce = 13f;
+        Speed = 28f;
+        gravityModifier = 3.5f;
+        jumpForce = 14f;
     }
     override protected void OnCollisionEnter(Collision collision)
     {
