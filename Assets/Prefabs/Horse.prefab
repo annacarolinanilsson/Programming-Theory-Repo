@@ -982,15 +982,15 @@ GameObject:
   - component: {fileID: 4436784235857531126}
   - component: {fileID: 8321649767154110311}
   - component: {fileID: 2678275894868574479}
-  - component: {fileID: 1819768625810592712}
   - component: {fileID: 3886926032110981497}
+  - component: {fileID: 1006464150268354142}
   m_Layer: 0
   m_Name: Horse
   m_TagString: Player
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!4 &4433151531923866635
 Transform:
   m_ObjectHideFlags: 0
@@ -1001,8 +1001,8 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0.7071068, z: 0, w: 0.7071068}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 0.1, y: 0.1, z: 0.1}
-  m_ConstrainProportionsScale: 0
+  m_LocalScale: {x: 0.14, y: 0.14, z: 0.14}
+  m_ConstrainProportionsScale: 1
   m_Children:
   - {fileID: 4794300948538401865}
   - {fileID: 7663234205444147413}
@@ -1064,7 +1064,7 @@ Rigidbody:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 3914618529223144262}
   serializedVersion: 5
-  m_Mass: 100
+  m_Mass: 0.8
   m_LinearDamping: 0
   m_AngularDamping: 0.05
   m_CenterOfMass: {x: 0, y: 0, z: 0}
@@ -1081,80 +1081,8 @@ Rigidbody:
   m_UseGravity: 1
   m_IsKinematic: 0
   m_Interpolate: 0
-  m_Constraints: 0
-  m_CollisionDetection: 0
---- !u!114 &1819768625810592712
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3914618529223144262}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 1377200643121304995e8ea97d0d79b1, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PlayerController
-  explosionParticle: {fileID: 19821056, guid: 079954accd64b32419ec069129c81273, type: 3}
-  dirtParticle: {fileID: 4794300948520070169}
-  crashSound: {fileID: 8300000, guid: 2a921313c927f45238a0b8baabe3ab12, type: 3}
-  jumpSound: {fileID: 8300000, guid: ca7aececce7aa48e0bc07b33d575a5f1, type: 3}
-  jumpAction:
-    m_Name: Jump
-    m_Type: 0
-    m_ExpectedControlType: 
-    m_Id: 57f730e3-8923-473c-aff0-8a843b7ecaf5
-    m_Processors: 
-    m_Interactions: 
-    m_SingletonActionBindings:
-    - m_Name: 
-      m_Id: 547ba665-9e5e-4bf0-bc01-aba001c03506
-      m_Path: <Keyboard>/space
-      m_Interactions: 
-      m_Processors: 
-      m_Groups: 
-      m_Action: Jump
-      m_Flags: 0
-    m_Flags: 0
-    m_Priority: 0
-  moveAction:
-    m_Name: Move
-    m_Type: 0
-    m_ExpectedControlType: 
-    m_Id: e08ae535-dc28-4290-99b4-20220e9820af
-    m_Processors: 
-    m_Interactions: 
-    m_SingletonActionBindings:
-    - m_Name: 2D Vector
-      m_Id: 6d7b67d5-81ea-435f-a6c6-69c92553f3b2
-      m_Path: 2DVector
-      m_Interactions: 
-      m_Processors: 
-      m_Groups: 
-      m_Action: Move
-      m_Flags: 4
-    - m_Name: up
-      m_Id: d26be577-a001-4464-b76e-fed3e15027d8
-      m_Path: <Keyboard>/w
-      m_Interactions: 
-      m_Processors: 
-      m_Groups: 
-      m_Action: Move
-      m_Flags: 8
-    - m_Name: down
-      m_Id: 5ade9f45-3311-4991-8ab1-82a271b29767
-      m_Path: <Keyboard>/s
-      m_Interactions: 
-      m_Processors: 
-      m_Groups: 
-      m_Action: Move
-      m_Flags: 8
-    m_Flags: 0
-    m_Priority: 0
-  jumpForce: 1000
-  gravityModifier: 2
-  isOnGround: 1
-  gameOver: 0
+  m_Constraints: 90
+  m_CollisionDetection: 2
 --- !u!82 &3886926032110981497
 AudioSource:
   m_ObjectHideFlags: 0
@@ -1252,6 +1180,76 @@ AudioSource:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
+--- !u!114 &1006464150268354142
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3914618529223144262}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 23c87eac3c454b74289cdf97c629d807, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HorseController
+  explosionParticle: {fileID: 19821056, guid: 079954accd64b32419ec069129c81273, type: 3}
+  dirtParticle: {fileID: 4794300948520070169}
+  crashSound: {fileID: 8300000, guid: 2a921313c927f45238a0b8baabe3ab12, type: 3}
+  jumpSound: {fileID: 8300000, guid: ca7aececce7aa48e0bc07b33d575a5f1, type: 3}
+  jumpAction:
+    m_Name: Jump
+    m_Type: 0
+    m_ExpectedControlType: 
+    m_Id: dd0561f4-5e73-4321-b94e-6c0bd15a20f3
+    m_Processors: 
+    m_Interactions: 
+    m_SingletonActionBindings:
+    - m_Name: 
+      m_Id: bcae53a7-796d-418f-ae6a-26884cbfa5ed
+      m_Path: <Keyboard>/space
+      m_Interactions: 
+      m_Processors: 
+      m_Groups: 
+      m_Action: Jump
+      m_Flags: 0
+    m_Flags: 0
+    m_Priority: 0
+  moveAction:
+    m_Name: Move
+    m_Type: 0
+    m_ExpectedControlType: 
+    m_Id: cadd1816-7bb8-464b-9d63-22cc41813c69
+    m_Processors: 
+    m_Interactions: 
+    m_SingletonActionBindings:
+    - m_Name: 2D Vector
+      m_Id: aa52180d-913f-45b2-8c3b-7c0431c1a7e0
+      m_Path: 2DVector
+      m_Interactions: 
+      m_Processors: 
+      m_Groups: 
+      m_Action: Move
+      m_Flags: 4
+    - m_Name: up
+      m_Id: 1d7c1697-27a9-40d6-880a-27ff415bf396
+      m_Path: <Keyboard>/w
+      m_Interactions: 
+      m_Processors: 
+      m_Groups: 
+      m_Action: Move
+      m_Flags: 8
+    - m_Name: down
+      m_Id: 187f115f-c271-4d3b-a8b2-c87cc52af1a7
+      m_Path: <Keyboard>/s
+      m_Interactions: 
+      m_Processors: 
+      m_Groups: 
+      m_Action: Move
+      m_Flags: 8
+    m_Flags: 0
+    m_Priority: 0
+  isOnGround: 1
+  gameOver: 0
 --- !u!1 &4088342979274532978
 GameObject:
   m_ObjectHideFlags: 0

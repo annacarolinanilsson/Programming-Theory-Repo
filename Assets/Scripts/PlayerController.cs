@@ -13,14 +13,17 @@ public class PlayerController : MonoBehaviour
     public AudioClip jumpSound;
     public InputAction jumpAction;
     public InputAction moveAction;
-    public float jumpForce = 10;
-    public float gravityModifier;
     public bool isOnGround = true;
     public bool gameOver = false;
     private float zRange = 2.5f;
 
+    public float Speed { get; set; } = 5f;
+    public float jumpForce { get; set; } = 10;
+    public float gravityModifier { get; set; } = 2;
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+
+    protected virtual void Start()
     {
         // get the rigid body component from the player
         playerRB = GetComponent<Rigidbody>();
@@ -28,7 +31,7 @@ public class PlayerController : MonoBehaviour
         playerAudio = GetComponent<AudioSource>();
         jumpAction.Enable();
         moveAction.Enable();
-        Physics.gravity *= gravityModifier;
+        Physics.gravity = new Vector3(0, -9.81f * gravityModifier, 0);
         dirtParticle.Play();
     }
 
@@ -46,7 +49,7 @@ public class PlayerController : MonoBehaviour
         KeepInBounds();
     }
 
-    private void OnCollisionEnter(Collision collision)
+    virtual protected void OnCollisionEnter(Collision collision)
     {
         if (collision.gameObject.CompareTag("Ground") && !gameOver)
         {
@@ -59,7 +62,7 @@ public class PlayerController : MonoBehaviour
         }
     }
 
-    private void GameOver()
+    protected void GameOver()
     {
         gameOver = true;
         Debug.Log("Game Over!");

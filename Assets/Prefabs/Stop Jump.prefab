@@ -100,7 +100,8 @@ GameObject:
   m_Component:
   - component: {fileID: 7987526836331070879}
   - component: {fileID: 147034612887633958}
-  - component: {fileID: -7646048061213473471}
+  - component: {fileID: 171197915046824559}
+  - component: {fileID: 6530039613851537677}
   m_Layer: 0
   m_Name: Stop Jump
   m_TagString: Obstacle
@@ -143,9 +144,9 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 3.2005272, y: 1.969396, z: 0.6607117}
-  m_Center: {x: -0.0048469305, y: 0.9597016, z: -0.00484699}
---- !u!114 &-7646048061213473471
+  m_Size: {x: 0.6689563, y: 1.969396, z: 3.1687405}
+  m_Center: {x: -0.008861065, y: 0.9597016, z: 0.012384057}
+--- !u!114 &171197915046824559
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -154,7 +155,33 @@ MonoBehaviour:
   m_GameObject: {fileID: 6396201961239704362}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: b1d6396e13c5797448acfacc0a5b1f3b, type: 3}
+  m_Script: {fileID: 11500000, guid: e06200813d54b424eb5ed95ff0d19d40, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::MoveGround
-  speed: 30
+  m_EditorClassIdentifier: Assembly-CSharp::MoveObstacles
+--- !u!54 &6530039613851537677
+Rigidbody:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6396201961239704362}
+  serializedVersion: 5
+  m_Mass: 1000
+  m_LinearDamping: 0
+  m_AngularDamping: 0.05
+  m_CenterOfMass: {x: 0, y: 0, z: 0}
+  m_InertiaTensor: {x: 1, y: 1, z: 1}
+  m_InertiaRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ImplicitCom: 1
+  m_ImplicitTensor: 1
+  m_UseGravity: 1
+  m_IsKinematic: 0
+  m_Interpolate: 0
+  m_Constraints: 108
+  m_CollisionDetection: 2
